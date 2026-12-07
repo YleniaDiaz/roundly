@@ -1,4 +1,4 @@
-# Nombre del proyecto
+# Roundly
 
 Plataforma para reservar clases privadas y eventos de lucha con entrenadores.
 
