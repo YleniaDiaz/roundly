@@ -20,7 +20,6 @@ export default async function Home() {
 
   return (
     <>
-      <SiteHeader />
       <main>
         <HeroSearch />
 
@@ -45,7 +44,7 @@ export default async function Home() {
               </Link>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
-              {events.map((e) => <EventCard key={e.id} evento={e} />)}
+              {events.map((e) => <EventCard key={e.id} event={e} />)}
             </div>
           </div>
         </section>
@@ -78,10 +77,6 @@ export default async function Home() {
           </div>
         </section>
       </main>
-
-      <footer className="border-t py-6 text-center text-sm text-muted-foreground">
-        © 2026 Roundly · Gran Canaria
-      </footer>
     </>
   );
 }

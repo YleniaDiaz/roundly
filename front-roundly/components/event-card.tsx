@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import type { Event } from "@/lib/api/types";
+import type { TrainingEvent } from "@/lib/api/types";
 
-const formatoFecha = new Intl.DateTimeFormat("es-ES", {
+const dateFormat = new Intl.DateTimeFormat("es-ES", {
   weekday: "short", day: "numeric", month: "short",
   hour: "2-digit", minute: "2-digit", timeZone: "Atlantic/Canary",
 });
 
-export function EventCard({ evento: event }: { evento: Event }) {
+export function EventCard({ event }: { event: TrainingEvent }) {
   const limitedSpots = event.availableSpots <= 5;
 
   return (
@@ -21,7 +21,7 @@ export function EventCard({ evento: event }: { evento: Event }) {
           </div>
           <p className="font-semibold">{event.title}</p>
           <p className="text-sm text-muted-foreground">
-            {formatoFecha.format(new Date(event.date))} · {event.area}
+            {dateFormat.format(new Date(event.date))} · {event.area}
           </p>
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground">con {event.coachName}</span>

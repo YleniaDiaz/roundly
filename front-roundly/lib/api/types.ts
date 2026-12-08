@@ -26,11 +26,11 @@ export interface Coach {
   area: Area;
   hourPrice: number;
   score: number;
-  reviews: number;
+  reviewsCount: number;
   verified: boolean;
 }
 
-export interface Event {
+export interface TrainingEvent {
   id: string;
   title: string;
   coachName: string;
@@ -42,7 +42,44 @@ export interface Event {
   totalSpots: number;
 }
 
+export interface CoachesFilters {
+  discipline?: string;
+  area?: string;
+  order?: "rating" | "price";
+}
+
+export interface Service {
+  id: string;
+  title: string;
+  description: string;
+  durationMin: number;
+  price: number;
+}
+
+export interface Review {
+  author: string;
+  rating: number;
+  text: string;
+  date: string; // ISO
+}
+
+export interface DailyAvailability {
+  date: string; // "2026-12-14"
+  hours: string[]; // ["10:00", "17:00"]
+}
+
+export interface CoachDetail extends Coach {
+  bio: string;
+  languages: string[];
+  experience: string[];
+  services: Service[];
+  reviews: Review[];
+  availability: DailyAvailability[];
+}
+
 export interface Api {
   getHighlightsCoaches(): Promise<Coach[]>;
-  getUpcomingEvents(): Promise<Event[]>;
+  getCoaches(filters?: CoachesFilters): Promise<Coach[]>;
+  getCoach(id: string): Promise<CoachDetail | null>;
+  getUpcomingEvents(): Promise<TrainingEvent[]>;
 }

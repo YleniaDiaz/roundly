@@ -26,7 +26,7 @@ export function CoachCard({ coach }: { coach: Coach }) {
           </div>
 
           <div className="flex items-center justify-between text-sm">
-            <span>★ {coach.score.toFixed(1)} ({coach.reviews})</span>
+            <span>★ {coach.score.toFixed(1)} ({coach.reviewsCount})</span>
             <span className="font-semibold">{coach.hourPrice} €/h</span>
           </div>
         </CardContent>
