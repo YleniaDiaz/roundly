@@ -16,6 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Roundly",
   description: "Encuentra entrenadores y eventos deportivos. Reserva clases y participa en eventos de manera fácil y segura.",
+  robots: { index: false, follow: false }
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
